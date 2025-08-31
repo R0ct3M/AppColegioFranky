@@ -21,7 +21,10 @@ public class Asistencia {
     @Enumerated(EnumType.STRING)
     private EstadosAsistencia estado;
 
-   
+   @ManyToOne
+   @JoinColumn(name = "fk_estudiante", referencedColumnName = "id")
+   @JsonBackReference(value = "relacionestudianteasistencia")
+   private Estudiante estudiante;
 
     public Asistencia() {
     }
